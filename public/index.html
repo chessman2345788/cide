@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Service operations dashboard</title><link rel="stylesheet" href="/styles.css"></head>
+<body><main>
+  <header><div><p class="eyebrow">DAILY OPERATIONS</p><h1>Service health</h1><p class="subhead">A quick read on reliability, latency and spend.</p></div><p id="updated" class="updated"></p></header>
+  <section class="filters" aria-label="Dashboard filters"><label>Service<select id="service"><option value="">All services</option></select></label><label>From<input id="from" type="date"></label><label>To<input id="to" type="date"></label></section>
+  <section aria-labelledby="attention-heading"><div class="section-title"><h2 id="attention-heading">Needs attention</h2><span id="attention-count"></span></div><div id="attention" class="attention" aria-live="polite"></div></section>
+  <section class="metrics" aria-label="Headline metrics"><article><h2>Error rate</h2><p id="error-rate" class="value">—</p><p class="note">Errors ÷ requests</p></article><article><h2>p95 latency</h2><p id="latency" class="value">—</p><p class="note">Request-weighted daily p95 approximation</p></article><article><h2>Total cost</h2><p id="cost" class="value">—</p><p id="cost-rate" class="note">Cost per 1k requests: —</p></article></section>
+  <section><div class="section-title"><h2>Services</h2><span id="service-count"></span></div><div class="table-wrap"><table><thead><tr><th>Service</th><th>Requests</th><th>Error rate</th><th>p95 avg.</th><th>Cost</th><th>30-day activity</th></tr></thead><tbody id="services"></tbody></table></div></section>
+  <details><summary>Data fixes applied <span id="issue-count"></span></summary><ul id="issues"></ul></details>
+  <footer>Latency averages daily p95 values weighted by requests; p95s cannot be averaged exactly.</footer>
+</main><script src="/app.js" defer></script></body></html>
